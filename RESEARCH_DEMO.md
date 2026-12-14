@@ -1,18 +1,18 @@
-# Lodestone research demo — isolated feature branch
+# Lodestone research demo — consolidated Research branch
 
-The research website is part of `frontend`, not a generated website in Downloads. This branch retains the existing discovery wizard at `/`; research is available at `/research` and `/research/gameplay`. No production backend changes or deployments are included.
+The research website is part of `frontend`, not a generated website in Downloads. This branch retains the existing discovery wizard at `/`; research is available at `/research` and `/research/gameplay`. The Research branch is the source for the Vercel website and Python research. No production Python backend is deployed.
 
 ## Run on another PC
 
 Install Git and Node.js LTS. For Windows, use `winget install --id OpenJS.NodeJS.LTS -e` if needed, then open a new terminal.
 
 ```cmd
-git clone --branch research/gameplay-website-demo https://github.com/TaamimN/niche-game-recommender.git
-cd niche-game-recommender
+git clone --branch Research https://github.com/stalris/Game_Recommender.git
+cd Game_Recommender
 start_research_demo.bat
 ```
 
-In an existing **clean** checkout: `git fetch origin`, `git switch research/gameplay-website-demo` (or `git switch -c research/gameplay-website-demo --track origin/research/gameplay-website-demo` if needed), then `git pull --ff-only`. Run the root launcher. Alternatively, `cd frontend`, `npm ci`, `npm run dev -- --host 127.0.0.1`. Open http://127.0.0.1:5173/research/gameplay (or the port printed by Vite). No Python/model download or API server is needed for the archived research demo. The full production recommendation flow has its own existing backend setup.
+In an existing **clean** checkout: `git fetch origin`, `git switch Research` (or `git switch -c Research --track origin/Research` if needed), then `git pull --ff-only`. Run the root launcher. Alternatively, `cd frontend`, `npm ci`, `npm run dev -- --host 127.0.0.1`. Open http://127.0.0.1:5173/research/gameplay (or the port printed by Vite). No Python/model download or API server is needed for the archived research demo. The full production recommendation flow has its own existing backend setup.
 
 ## Gameplay images
 
@@ -22,6 +22,6 @@ For private local overrides, run `generate_research_sample.bat` (requires uv and
 
 ## Verification before merging
 
-From `frontend`, run `npm ci`, `npm test`, `npm run build`. Check `/`, all six research routes, keyboard/mobile behavior, and existing recommendation/API flows. The local screenshot inference path needs Windows end-to-end validation on each target setup. The production build includes the selected demo assets; public hosting still requires a deployment decision and review of media rights. Live image upload is not implemented.
+From `frontend`, run `npm ci`, `npm test`, `npm run build`. Check `/`, all six research routes, keyboard/mobile behavior, and existing recommendation/API flows. The local screenshot inference path needs Windows end-to-end validation on each target setup. The production build includes the selected demo assets; the six existing demo images are the only gameplay media approved for this demo. Live image upload is not implemented.
 
 Data is pinned to the research branch commit `ce7f9687f94f3531c82cc53ff87a3747f114249e`. The archived frame embeddings come from `research/gameplay-analysis/artifacts/experiments/visual/dataset_snapshot_15_games_01/features/nightreign.npz` (SHA-256 `e34de8a2d928a92c05f94a9348782b98fdf6bc61f6c0ea6b57eb2fddf030f7d9`). The trusted classifier checksum is checked before joblib load. The model is not retrained. The cached frame scores are calculated with sigmoid(x·w+b); all 67 mean scores agree with the archived reference to within 1e-8. The demo uses a 17-dimensional score vector and cosine similarity after subtracting 0.5. Six unsupported labels remain unavailable. Nightreign is a training game; this is a mechanism demonstration, not generalization evidence.
